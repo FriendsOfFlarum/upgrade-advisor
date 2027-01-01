@@ -41,6 +41,20 @@ class CoreConstraintTest extends TestCase
             'open-ended from 2.0' => ['>=2.0', true],
             'open-ended from a 2.0 beta' => ['>=2.0.0-beta.1', true],
 
+            'needs a later patch' => ['^2.0.1', true],
+            'needs a later minor' => ['^2.1', true],
+            'needs a later minor pre-release' => ['^2.1.0-beta.5', true],
+            'later patches of one minor' => ['~2.0.2', true],
+            'either major, later 2 patch' => ['^1.8 || ^2.0.1', true],
+            'open-ended from a later patch' => ['>=2.0.1', true],
+
+            // Can't be installed on any stable 2.x.
+            'only a 2.0 pre-release' => ['2.0.0-beta.1', false],
+            'only a later 2.x pre-release' => ['2.1.0-beta.5', false],
+            'only a 2.x dev version' => ['2.x-dev', false],
+            'caret 3' => ['^3.0', false],
+            'only a 3.0 pre-release' => ['3.0.0-beta.1', false],
+
             'caret 1' => ['^1.0', false],
             'below 2' => ['<2.0', false],
             'unparseable' => ['not a constraint', false],
