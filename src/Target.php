@@ -22,8 +22,9 @@ class Target
     public const DATABASES = ['mysql', 'mariadb', 'pgsql', 'sqlite'];
 
     /**
-     * @param string                                  $version   The first release of the target, e.g. "3.0.0" or "2.1.0". Extension
-     *                                                           constraints are tested against it, so it must be a full version.
+     * @param string                                  $version   The first release of the target, e.g. "3.0.0" or "2.1.0". It must be
+     *                                                           a full version: extensions must support it or a later stable
+     *                                                           release of the same major.
      * @param array<string, array{0: string, 1?: string}> $databases Per engine (see DATABASES), [minimum, recommended]: below the
      *                                                           minimum the database check fails, below the recommended version it
      *                                                           warns. Leave an engine out when the target sets no requirement for it.
