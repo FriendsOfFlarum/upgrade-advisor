@@ -19,12 +19,13 @@ use Composer\Semver\VersionParser;
 
 /**
  * Decides whether an extension's flarum/core requirement means it supports a
- * target core version.
+ * target core version, or a later stable release of the same major: "^2.0.1"
+ * doesn't allow 2.0.0, but admins upgrade to the latest 2.x.
  *
- * Satisfying the version isn't enough: an open-ended constraint like
+ * Allowing such a version isn't enough: an open-ended constraint like
  * ">=0.1.0-beta.12" or "*" technically allows 2.0.0, but was written before
  * 2.0 existed and says nothing about working with it. So each "||" branch must
- * allow the target AND either have a ceiling (e.g. "^2.0", ">=1.0 <3.0") or
+ * allow one AND either have a ceiling (e.g. "^2.0", ">=1.0 <3.0") or
  * start at the target major (e.g. ">=2.0").
  */
 class CoreConstraint
@@ -41,10 +42,16 @@ class CoreConstraint
         }
 
         // The start of the target major, including its pre-releases (e.g. 2.0.0-beta.1).
-        $majorStart = explode('.', $target)[0].'.0.0.0-dev';
+        $major = (int) explode('.', $target)[0];
+        $majorStart = $major.'.0.0.0-dev';
+
+        $acceptable = new MultiConstraint([
+            new Constraint('>=', $target),
+            new Constraint('<', ($major + 1).'.0.0.0-dev'),
+        ]);
 
         foreach (self::branches($parsed) as $branch) {
-            if (! $branch->matches(new Constraint('==', $target))) {
+            if (! $branch->matches($acceptable) || self::isUnstablePin($branch)) {
                 continue;
             }
 
@@ -57,6 +64,17 @@ class CoreConstraint
         }
 
         return false;
+    }
+
+    /**
+     * Whether only one pre-release or dev version is allowed (e.g. "2.1.0-beta.5",
+     * "2.x-dev"), which no stable core satisfies.
+     */
+    protected static function isUnstablePin(ConstraintInterface $constraint): bool
+    {
+        return $constraint instanceof Constraint
+            && $constraint->getOperator() === '=='
+            && VersionParser::parseStability($constraint->getVersion()) !== 'stable';
     }
 
     /**

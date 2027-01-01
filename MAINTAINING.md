@@ -27,7 +27,7 @@ public static function next(): ?Target
 
 | Argument | Required | Meaning |
 |---|---|---|
-| `version` | yes | The first release of the target, as a full version: `'2.2.0'`, `'3.0.0'`. Extension constraints are tested against it. |
+| `version` | yes | The first release of the target, as a full version: `'2.2.0'`, `'3.0.0'`. Extensions must support it or a later stable release of the same major. |
 | `phpMinimum` | yes | Below this, the PHP check fails. |
 | `databases` | no | Floors per engine, keyed `mysql`, `mariadb`, `pgsql`, `sqlite`, each `[minimum, recommended]` (recommended optional). Below the minimum the database check fails; below the recommended version it warns. Any other key throws, so a typo can't silently drop a requirement. |
 

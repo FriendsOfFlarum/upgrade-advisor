@@ -125,4 +125,16 @@ class PackagistPrefetchTest extends TestCase
         $this->assertSame('incompatible', $result['status']);
         $this->assertSame('1.1.1', $result['latest_version']);
     }
+
+    #[Test]
+    public function a_pre_release_needing_a_later_core_patch_is_compatible()
+    {
+        $repo = $this->repo();
+        $this->mock->append($this->p2('acme/one', '2.0.0-beta.1', '^2.0.1'));
+
+        $result = $repo->compatibility('acme/one', '2.0.0');
+
+        $this->assertSame('compatible', $result['status']);
+        $this->assertSame('2.0.0-beta.1', $result['compatible_version']);
+    }
 }
