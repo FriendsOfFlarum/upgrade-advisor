@@ -102,7 +102,7 @@ class PackagistRepository
 
     /**
      * Determine whether $packageName has a published release whose flarum/core
-     * requirement is satisfied by $coreVersion (e.g. "2.0.0").
+     * requirement supports $coreVersion (e.g. "2.0.0"), as CoreConstraint defines it.
      *
      * @return array{
      *     status: string,

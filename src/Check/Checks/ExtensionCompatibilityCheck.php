@@ -27,11 +27,8 @@ use FoF\UpgradeAdvisor\Targets;
 class ExtensionCompatibilityCheck implements Check
 {
     /**
-     * The concrete core version we test extension constraints against.
-     *
-     * Extensions declare constraints like "^2.0" or ">=2.0 <3.0"; asking whether
-     * they are satisfied by the first stable release of the target major is the
-     * pragmatic definition of "compatible".
+     * The first stable release of the target major. Extensions must support it or
+     * a later stable release of that major.
      */
     protected const TARGET_CORE_VERSION = '2.0.0';
 
